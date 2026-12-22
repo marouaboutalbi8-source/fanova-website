@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.58 13.24 227.43 158.77" width="910" height="635">
+<title>FANOVA</title>
+<defs><linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="22.6" y1="35.2" x2="206.0" y2="150.0"><stop offset="0" stop-color="#B08A4B"/><stop offset=".3" stop-color="#C9A05A"/><stop offset=".5" stop-color="#EED39A"/><stop offset=".68" stop-color="#C9A05A"/><stop offset="1" stop-color="#A8823F"/></linearGradient><linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="51" y1="0" x2="206" y2="0"><stop offset="0" stop-color="#EED39A"/><stop offset="0.273" stop-color="#EED39A"/><stop offset="0.497" stop-color="#EED39A"/><stop offset="1" stop-color="#EED39A" stop-opacity="0"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#EED39A" stop-opacity=".6"/><stop offset="1" stop-color="#EED39A" stop-opacity="0"/></radialGradient></defs>
+<g id="symbol">
+<path id="FA" d="M50.6,94.2L50.34,94.2L50.34,149.7L65.34,149.7L65.34,150L22.59,150L22.59,149.7L36.01,149.7L36.01,37.8L22.59,37.8L22.59,37.5L99.84,37.5L99.84,68.25L99.54,68.25Q99.54,60.22 96.91,53.29Q94.29,46.35 88.7,42.07Q83.11,37.8 74.34,37.8L50.34,37.8L50.34,93.9L50.6,93.9L50.6,94.2ZM139.21,35.25L178.89,149.7L189.54,149.7L189.54,150L146.04,150L146.04,149.7L162.46,149.7L150.8,113.55L149.8,113.55L149.8,113.25L150.7,113.25L149.8,110.46L149.8,109L149.33,109L132.16,55.8L113.55,109L113.2,109L138.91,35.25ZM111.9,113.72L99.31,149.7L117.54,149.7L117.54,150L84.54,150L84.54,149.7L99.01,149.7L111.9,112.73L111.9,113.72Z" fill="#EED39A"/>
+<path id="shine-line" d="M51,105.25L114,105.2Q128,104.5 142,105.2L206,106L142,106.8Q128,107.5 114,106.8L51,106.75Z" fill="url(#shine)"/>
+<circle id="star-glow" cx="128" cy="106" r="10.08" fill="url(#glow)"/>
+<path id="star" d="M128,85C128.92,103.06 128.92,103.06 141.44,106C128.92,108.94 128.92,108.94 128,127C127.08,108.94 127.08,108.94 114.56,106C127.08,103.06 127.08,103.06 128,85Z" fill="#EED39A"/>
+<circle id="star-core" cx="128" cy="106" r="1.43" fill="#FFFFFF"/>
+</g>
+</svg>
