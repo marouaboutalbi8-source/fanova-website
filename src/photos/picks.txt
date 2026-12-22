@@ -33,3 +33,30 @@ westbay us 1647252262017-582a7dbb73d0 Visit-Qatar
 souq-men px 37822227 nata
 doha-arch px 36189589 ftsebz
 doha-dusk px 19748320 nata
+hc-doctor px 38250862
+ed-students px 7949611
+fb-handshake px 8939056
+en-thobe-laptop px 7984733
+ind-study px 6084272
+tr-presenter px 8154794
+tr-whiteboard px 18286963
+ld-leader px 8154928
+co-charts px 7877029
+ld-documents px 8154574
+od-sticky px 39204845
+od-taskboard px 6804091
+hr-hire px 5439153
+gv-review px 10347160
+cf-llc px 7310202
+br-swatches px 37663439
+br-team px 6322370
+mo-app px 32141317
+ba-dashboard px 577195
+mk-creator px 8993937
+mk-vlog px 8993873
+ab-women px 8154683
+ac-workshop px 29581807
+od-glass px 39204847
+vo-group px 32668037
+cl-smile px 8068120
+ih-room px 4872027

@@ -5,7 +5,7 @@ from content import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, '..', 'site')
-VER = '20261222d'
+VER = '20261222e'
 SITE_URL = 'https://fanova.qa'  # final domain: confirm with client
 MAN = json.load(open(os.path.join(HERE, 'img-manifest.json')))
 MAN['night-sky'] = dict(w=3000, h=1849, sizes=[640, 1080, 1600, 2400])
@@ -15,6 +15,33 @@ SYMBOL = open(os.path.join(HERE, 'fanova-symbol.svg')).read()
 AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
 ALT = {
+ 'hc-doctor': ('A doctor in a hijab with a stethoscope.', 'طبيبة بالحجاب تحمل سمّاعة طبية.'),
+ 'ed-students': ('University students in hijabs study together.', 'طالبات جامعيات بالحجاب يدرسن معًا.'),
+ 'fb-handshake': ('Two businessmen, one in a thobe and ghutra, shake hands on a deal.', 'رجلا أعمال، أحدهما بالثوب والغترة، يتصافحان على اتفاق.'),
+ 'en-thobe-laptop': ('A young man in a white thobe works on his laptop.', 'شاب بالثوب الأبيض يعمل على حاسوبه.'),
+ 'ind-study': ('A young woman in a hijab studies online.', 'شابة بالحجاب تتعلّم عبر الإنترنت.'),
+ 'tr-presenter': ('A trainer in a headscarf presents results to her group.', 'مدرّبة تعرض النتائج على مجموعتها.'),
+ 'tr-whiteboard': ('A trainer in a hijab explains ideas at a whiteboard.', 'مدرّبة بالحجاب تشرح أفكارًا على السبورة.'),
+ 'ld-leader': ('A confident team leader stands in front of her team.', 'قائدة فريق واثقة تقف أمام فريقها.'),
+ 'co-charts': ('A consultant walks through charts on a flip board.', 'مستشار يشرح الرسوم البيانية على لوح العرض.'),
+ 'ld-documents': ('Colleagues review a report together.', 'زميلات يراجعن تقريرًا معًا.'),
+ 'od-sticky': ('A team maps ideas with sticky notes on a glass wall.', 'فريق يرسم أفكاره بأوراق لاصقة على جدار زجاجي.'),
+ 'od-taskboard': ('A manager organises work on a task board.', 'مدير ينظّم العمل على لوحة المهام.'),
+ 'hr-hire': ('A new hire shakes hands after a successful interview.', 'موظفة جديدة تصافح بعد مقابلة ناجحة.'),
+ 'gv-review': ('Women review policy documents around a table.', 'سيدات يراجعن وثائق السياسات حول طاولة.'),
+ 'cf-llc': ('Setting up a new company: a laptop and notes for an LLC.', 'تأسيس شركة جديدة: حاسوب وملاحظات لشركة ذات مسؤولية محدودة.'),
+ 'br-swatches': ('Colour swatches and design tools on a designer’s desk.', 'عيّنات ألوان وأدوات تصميم على مكتب مصمم.'),
+ 'br-team': ('Designers work on a brand with sketches and swatches.', 'مصممون يعملون على هوية بالمخططات وعيّنات الألوان.'),
+ 'mo-app': ('A hand holds a smartphone with an app open.', 'يد تحمل هاتفًا ذكيًا عليه تطبيق مفتوح.'),
+ 'ba-dashboard': ('A laptop shows a business dashboard with charts.', 'حاسوب يعرض لوحة بيانات أعمال برسوم بيانية.'),
+ 'mk-creator': ('A content creator in a hijab films for social media.', 'صانعة محتوى بالحجاب تصوّر لوسائل التواصل.'),
+ 'mk-vlog': ('A creator records a video with a ring light.', 'صانعة محتوى تسجّل فيديو بإضاءة دائرية.'),
+ 'ab-women': ('Three women in headscarves work together in an office.', 'ثلاث سيدات يعملن معًا في مكتب.'),
+ 'ac-workshop': ('A full room of participants at a training workshop.', 'قاعة ممتلئة بالمشاركين في ورشة تدريبية.'),
+ 'od-glass': ('A team plans together around a wall of notes.', 'فريق يخطط معًا حول جدار من الملاحظات.'),
+ 'vo-group': ('Smiling participants after a session.', 'مشاركات مبتسمات بعد جلسة.'),
+ 'cl-smile': ('A smiling professional in a headscarf.', 'مهنية مبتسمة بغطاء الرأس.'),
+ 'ih-room': ('An in-house session in a company meeting room.', 'جلسة داخلية في قاعة اجتماعات إحدى الشركات.'),
  'mashrabiya': ('Carved wooden mashrabiya screens filter soft light into a quiet hall.', 'مشربيات خشبية منقوشة تُدخل ضوءًا هادئًا إلى قاعة ساكنة.'),
  'pen-writing': ('A fountain pen writing by hand on lined paper.', 'قلم حبر يكتب بخط اليد على ورق مسطّر.'),
  'camera-notebook': ('A camera, notebook and pen on a clean white desk.', 'كاميرا ودفتر وقلم على مكتب أبيض.'),
@@ -503,7 +530,7 @@ def about(L):
     en = L == 'en'
     h = page_hero(L, "About FANOVA" if en else "عن فانوفا", "People first,<br><em>then the organisation.</em>" if en else "الإنسان أولًا،<br><em>ثم مؤسسته.</em>",
                   "FANOVA is a Qatari management consultancy and training centre. We develop individuals, and through them, organisations grow." if en else "فانوفا مركز قطري للاستشارات الإدارية والتدريب. نطوّر الأفراد، ومن خلالهم تنمو المؤسسات.",
-                  'golden-stair', [("About" if en else "من نحن", None)])
+                  'ab-women', [("About" if en else "من نحن", None)])
     who = f'''<section class="who" aria-labelledby="wh-h">
  <div class="wrap two">
   <div><span class="eyebrow rv">{"Who we are" if en else "من نحن"}</span><h2 class="d2 rv" id="wh-h">{"A consultancy and training centre, <em>built around people.</em>" if en else "مركز للاستشارات والتدريب، <em>يضع الإنسان في قلب عمله.</em>"}</h2></div>
@@ -533,14 +560,14 @@ def about(L):
  </div>
 </section>'''
     body = h + who + founders_block(L, True) + coaches_block(L) + story + values + voices_rail(L) + cta_band(L)
-    return page(L, 'about', 'About' if en else 'من نحن', "FANOVA was founded in Doha by Fatima Aboud and Fawzia Al-Shamali to bring management consulting and professional training together, with people first." if en else "أسّست فاطمة عبود وفوزية الشمالي فانوفا في الدوحة لتجمع الاستشارات الإدارية والتدريب المهني، والإنسان أولًا.", body, 'golden-stair')
+    return page(L, 'about', 'About' if en else 'من نحن', "FANOVA was founded in Doha by Fatima Aboud and Fawzia Al-Shamali to bring management consulting and professional training together, with people first." if en else "أسّست فاطمة عبود وفوزية الشمالي فانوفا في الدوحة لتجمع الاستشارات الإدارية والتدريب المهني، والإنسان أولًا.", body, 'ab-women')
 
 
 def services(L):
     en = L == 'en'
     h = page_hero(L, "Services" if en else "خدماتنا", "Twelve services.<br><em>Two practices.</em>" if en else "اثنتا عشرة خدمة،<br><em>في مسارين.</em>",
                   "Whether you are developing leaders, restructuring a department or launching a new venture, we start with the same question: what do your people need to succeed?" if en else "سواء كنتم تُعدّون قادة، أو تعيدون هيكلة إدارة، أو تطلقون مشروعًا جديدًا، نبدأ بالسؤال نفسه: ماذا يحتاج فريقكم لينجح؟",
-                  'library-dome', [("Services" if en else "خدماتنا", None)])
+                  'westbay', [("Services" if en else "خدماتنا", None)])
     blocks = ''
     for pi, pr in enumerate(PRACTICES):
         cards = ''
@@ -556,7 +583,7 @@ def services(L):
  </div>
 </section>'''
     body = h + blocks + cta_band(L)
-    return page(L, 'services', 'Services' if en else 'خدماتنا', "Twelve FANOVA services across Management & Development and Business & Digital: training, leadership, consulting, HR, governance, company formation, branding, websites, apps and marketing." if en else "اثنتا عشرة خدمة من فانوفا في مساري الإدارة والتطوير والأعمال والحلول الرقمية.", body, 'library-dome')
+    return page(L, 'services', 'Services' if en else 'خدماتنا', "Twelve FANOVA services across Management & Development and Business & Digital: training, leadership, consulting, HR, governance, company formation, branding, websites, apps and marketing." if en else "اثنتا عشرة خدمة من فانوفا في مساري الإدارة والتطوير والأعمال والحلول الرقمية.", body, 'westbay')
 
 
 def service_page(L, s):
@@ -603,7 +630,7 @@ def academy(L):
     en = L == 'en'
     h = page_hero(L, "FANOVA Academy" if en else "أكاديمية فانوفا", "Learning that<br><em>stays with you.</em>" if en else "تعلّمٌ<br><em>يبقى معكم.</em>",
                   "Workshops, in-house programmes and one-to-one coaching, in Arabic and English. Every programme starts from a real need and ends with something you can use the next day." if en else "ورش، وبرامج داخلية، وإرشاد فردي، بالعربية والإنجليزية. كل برنامج يبدأ من احتياج حقيقي، وينتهي بما يمكنكم استخدامه في اليوم التالي.",
-                  'library-classic', [("Academy" if en else "الأكاديمية", None)])
+                  'ac-workshop', [("Academy" if en else "الأكاديمية", None)])
     fm = ''.join(f'''<li class="fmt rv"><div class="fmt-img">{img(f["img"], L, "(min-width: 900px) 30vw, 100vw")}</div><i>{num(i+1, L)}</i><h3>{f[L][0]}</h3><p>{f[L][1]}</p></li>''' for i, f in enumerate(FORMATS))
     formats = f'''<section class="formats" aria-labelledby="fm-h">
  <div class="wrap">{sec_head(L, "Formats" if en else "أشكال التعلّم", "Three ways<br><em>to learn with us.</em>" if en else "ثلاث طرق<br><em>للتعلّم معنا.</em>", "", "row")}<ul class="fmts">{fm}</ul></div>
@@ -618,14 +645,14 @@ def academy(L):
  </div>
 </section>'''
     body = h + signature_block(L) + formats + coaches_block(L, False) + progs + voices_rail(L) + cta_band(L)
-    return page(L, 'academy', 'Academy' if en else 'الأكاديمية', "FANOVA Academy: The Trainer’s Fingerprint signature workshop, in-house programmes and one-to-one coaching in Arabic and English." if en else "أكاديمية فانوفا: ورشة بصمة المدرب، والبرامج الداخلية، والإرشاد الفردي بالعربية والإنجليزية.", body, 'library-classic')
+    return page(L, 'academy', 'Academy' if en else 'الأكاديمية', "FANOVA Academy: The Trainer’s Fingerprint signature workshop, in-house programmes and one-to-one coaching in Arabic and English." if en else "أكاديمية فانوفا: ورشة بصمة المدرب، والبرامج الداخلية، والإرشاد الفردي بالعربية والإنجليزية.", body, 'ac-workshop')
 
 
 def approach(L):
     en = L == 'en'
     h = page_hero(L, "Our approach" if en else "منهجيتنا", "Listen first.<br><em>Then stay until it holds.</em>" if en else "نُصغي أولًا،<br><em>ونبقى حتى يثبت الأثر.</em>",
                   "Four phases, the same in every engagement, whether we are designing a leadership programme or a governance framework. What changes is what we find, and what your people need." if en else "أربع مراحل ثابتة في كل مشروع، سواء صمّمنا برنامجًا للقيادة أو إطارًا للحوكمة. ما يتغيّر هو ما نكتشفه، وما يحتاجه فريقكم.",
-                  'stairs-figure', [("Approach" if en else "منهجيتنا", None)])
+                  'od-glass', [("Approach" if en else "منهجيتنا", None)])
     pr = [("We say it simply.", "If a recommendation cannot be explained in one page, it is not ready."), ("We build capability, not dependency.", "Every engagement leaves your people more able than before."), ("We measure what remains.", "Success is judged months later, not on the day of the final presentation.")] if en else [("نقولها ببساطة.", "إن لم تُشرح التوصية في صفحة واحدة، فهي ليست جاهزة بعد."), ("نبني القدرة، لا الاعتماد علينا.", "كل مشروع يترك فريقكم أقدر مما كان."), ("نقيس ما يبقى.", "يُقاس النجاح بعد أشهر، لا في يوم العرض الأخير.")]
     prl = ''.join(f'<li class="rv"><i>{num(i+1, L)}</i><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(pr))
     ways = [("Advisory engagement", "A defined project with a clear scope, timeline and deliverables."), ("Training programme", "Workshops or in-house programmes designed around your teams."), ("Retained partnership", "Ongoing access to senior advice, month by month, as your needs evolve."), ("Individual coaching", "One-to-one development for leaders and professionals who want to grow.")] if en else [("مشروع استشاري", "مشروع محدد النطاق والمدة والمخرجات."), ("برنامج تدريبي", "ورش أو برامج داخلية مصمّمة حول فرقكم."), ("شراكة مستمرة", "وصول دائم إلى المشورة، شهرًا بعد شهر، مع تطوّر احتياجاتكم."), ("إرشاد فردي", "تطوير فردي للقادة والمهنيين الذين يريدون أن يكبروا.")]
@@ -644,7 +671,7 @@ def approach(L):
 <section class="faqs" aria-labelledby="fq-h">
  <div class="wrap two"><div>{sec_head(L, "Questions" if en else "أسئلة", "Before<br><em>we begin.</em>" if en else "قبل<br><em>أن نبدأ.</em>")}</div><div class="faq-l">{faq}</div></div>
 </section>''' + cta_band(L)
-    return page(L, 'approach', 'Approach' if en else 'منهجيتنا', "How FANOVA works: listen, diagnose, design and accompany, until the change holds." if en else "كيف تعمل فانوفا: نُصغي، نُشخّص، نُصمّم، ونُرافق حتى يثبت التغيير.", body, 'stairs-figure')
+    return page(L, 'approach', 'Approach' if en else 'منهجيتنا', "How FANOVA works: listen, diagnose, design and accompany, until the change holds." if en else "كيف تعمل فانوفا: نُصغي، نُشخّص، نُصمّم، ونُرافق حتى يثبت التغيير.", body, 'od-glass')
 
 
 def industries(L):
@@ -661,17 +688,17 @@ def voices(L):
     en = L == 'en'
     h = page_hero(L, "Voices" if en else "شهادات", "In their<br><em>own words.</em>" if en else "بكلماتهم<br><em>هم.</em>",
                   ("What trainers, coaches and professionals wrote after working with FANOVA. We publish their messages in Arabic, as they were written, with their permission." if en else "ما كتبه مدربون وكوتشز ومهنيون بعد عملهم مع فانوفا. ننشر رسائلهم كما كُتبت، بإذن أصحابها."),
-                  'hands-bw', [("Voices" if en else "شهادات", None)])
+                  'vo-group', [("Voices" if en else "شهادات", None)])
     cards = ''.join(f'<li class="rv">{voice_card(v, L, False, i)}</li>' for i, v in enumerate(VOICES))
     body = h + f'<section class="vwall-s"><div class="wrap"><ul class="vwall">{cards}</ul></div></section>' + signature_block(L) + cta_band(L)
-    return page(L, 'voices', 'Voices' if en else 'شهادات', "Testimonials from trainers, coaches and professionals who worked with FANOVA and Coach Fatima Aboud." if en else "شهادات مدربين وكوتشز ومهنيين عملوا مع فانوفا ومع كوتش فاطمة عبود.", body, 'hands-bw')
+    return page(L, 'voices', 'Voices' if en else 'شهادات', "Testimonials from trainers, coaches and professionals who worked with FANOVA and Coach Fatima Aboud." if en else "شهادات مدربين وكوتشز ومهنيين عملوا مع فانوفا ومع كوتش فاطمة عبود.", body, 'vo-group')
 
 
 def contact(L):
     en = L == 'en'
     h = page_hero(L, "Contact" if en else "تواصلوا معنا", "Begin with<br><em>a conversation.</em>" if en else "لنبدأ<br><em>بمحادثة.</em>",
                   "Tell us a little about what you need. We read every message ourselves, and reply personally." if en else "أخبرونا قليلًا عمّا تحتاجونه. نقرأ كلّ رسالة بأنفسنا، ونردّ عليها شخصيًا.",
-                  'arch-window', [("Contact" if en else "تواصلوا معنا", None)])
+                  'mia-arches', [("Contact" if en else "تواصلوا معنا", None)])
     topics = ["Management consulting", "Training & academy", "The Trainer’s Fingerprint", "Coaching", "Business & digital", "Something else"] if en else ["الاستشارات الإدارية", "التدريب والأكاديمية", "بصمة المدرب", "الإرشاد الفردي", "الأعمال والحلول الرقمية", "موضوع آخر"]
     chips = ''.join(f'<label class="chip"><input type="radio" name="topic" value="{x}"{" checked" if i == 0 else ""}><span>{x}</span></label>' for i, x in enumerate(topics))
     f = lambda n, lab, typ='text', req=False, ac='': f'<label class="fld"><span>{lab}{" *" if req else ""}</span><input name="{n}" type="{typ}"{" required" if req else ""}{f" autocomplete=\"{ac}\"" if ac else ""}></label>'
@@ -696,13 +723,13 @@ def contact(L):
   </aside>
  </div>
 </section>'''
-    return page(L, 'contact', 'Contact' if en else 'تواصلوا معنا', "Contact FANOVA in West Bay, Doha, about consulting, training, coaching or The Trainer’s Fingerprint." if en else "تواصلوا مع فانوفا في الخليج الغربي بالدوحة بشأن الاستشارات أو التدريب أو الإرشاد أو بصمة المدرب.", body, 'arch-window')
+    return page(L, 'contact', 'Contact' if en else 'تواصلوا معنا', "Contact FANOVA in West Bay, Doha, about consulting, training, coaching or The Trainer’s Fingerprint." if en else "تواصلوا مع فانوفا في الخليج الغربي بالدوحة بشأن الاستشارات أو التدريب أو الإرشاد أو بصمة المدرب.", body, 'mia-arches')
 
 
 def privacy(L):
     en = L == 'en'
     h = page_hero(L, "Privacy & credits" if en else "الخصوصية والاعتمادات", "Your details,<br><em>handled with care.</em>" if en else "بياناتكم،<br><em>بعناية.</em>",
-                  "What we collect, why, and who made the photographs on this site." if en else "ما الذي نجمعه، ولماذا، ومن التقط الصور في هذا الموقع.", 'wood-curve', [("Privacy" if en else "الخصوصية", None)])
+                  "What we collect, why, and who made the photographs on this site." if en else "ما الذي نجمعه، ولماذا، ومن التقط الصور في هذا الموقع.", 'signing', [("Privacy" if en else "الخصوصية", None)])
     txt = ["<h2 class='d3'>What we collect</h2><p>When you write to us, we receive the details you choose to share: your name, organisation, email, phone and message. We use them only to reply to you and to prepare any proposal you request.</p>",
            "<h2 class='d3'>What we do not do</h2><p>We do not sell or share your details, and this site does not use advertising or tracking cookies.</p>",
            f"<h2 class='d3'>Your choices</h2><p>You can ask us at any time to see, correct or delete the details we hold about you by writing to <a href='mailto:{CONTACT['email']}'>{CONTACT['email']}</a>.</p>",
@@ -714,7 +741,7 @@ def privacy(L):
     cr = ''.join(f'<li><span>{ALT[k][0 if en else 1]}</span><b>{v[0]} · {v[1]}</b></li>' for k, v in CREDITS.items() if not USED or k in USED)
     body = h + f'''<section class="legal"><div class="wrap two"><div class="prose">{"".join(txt)}</div>
  <div><h2 class="d3">{"Photography" if en else "الصور"}</h2><p class="sec-text">{"Photographs are used under the free Pexels and Unsplash licences. Portraits of the FANOVA team are their own." if en else "تُستخدم الصور وفق رخصتي Pexels وUnsplash المجانيتين. صور فريق فانوفا خاصة بهن."}</p><ul class="credits">{cr}</ul></div></div></section>'''
-    return page(L, 'privacy', 'Privacy & credits' if en else 'الخصوصية والاعتمادات', "FANOVA privacy notice and photography credits." if en else "إشعار الخصوصية واعتمادات الصور في موقع فانوفا.", body, 'wood-curve')
+    return page(L, 'privacy', 'Privacy & credits' if en else 'الخصوصية والاعتمادات', "FANOVA privacy notice and photography credits." if en else "إشعار الخصوصية واعتمادات الصور في موقع فانوفا.", body, 'signing')
 
 
 def sitemap_page(L):
